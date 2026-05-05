@@ -1,0 +1,53 @@
+<h1>Diák regisztráció</h1>
+<p data-role="lead">Egy perc, aztán már írhatsz is a tanároknak.</p>
+
+<form (submit)="$event.preventDefault(); onSubmit()">
+  <div data-role="row">
+    <app-text-input
+      label="Vezetéknév"
+      placeholder="Kovács"
+      autocomplete="family-name"
+      [(value)]="lastName"
+    />
+    <app-text-input
+      label="Keresztnév"
+      placeholder="Anna"
+      autocomplete="given-name"
+      [(value)]="firstName"
+    />
+  </div>
+
+  <app-text-input
+    label="E-mail"
+    type="email"
+    placeholder="te@pelda.hu"
+    autocomplete="email"
+    [(value)]="email"
+  />
+
+  <app-text-input
+    label="Jelszó"
+    type="password"
+    placeholder="Min. 6 karakter"
+    autocomplete="new-password"
+    [(value)]="password"
+    hint="Minimum 6 karakter."
+  />
+
+  <app-checkbox
+    [(checked)]="accepted"
+    label="Elfogadom az ÁSZF-et és az adatvédelmi tájékoztatót"
+  />
+
+  @if (error(); as err) {
+    <p data-role="error">{{ err }}</p>
+  }
+
+  <app-button type="submit" [fullWidth]="true" [loading]="loading()">
+    Csatlakozz
+  </app-button>
+</form>
+
+<p data-role="hint">
+  Van már fiókod? <a routerLink="/bejelentkezes">Bejelentkezés</a>
+</p>

@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-200);
+  border-radius: var(--r-lg);
+  transition:
+    box-shadow var(--t-base),
+    border-color var(--t-base),
+    transform var(--t-base);
+}
+
+:host([padding='none']) {
+  padding: 0;
+}
+
+:host([padding='sm']) {
+  padding: var(--sp-3);
+}
+
+:host([padding='md']) {
+  padding: var(--sp-5);
+}
+
+:host([padding='lg']) {
+  padding: var(--sp-8);
+}
+
+:host([interactive]) {
+  cursor: pointer;
+}
+
+:host([interactive]):hover {
+  border-color: var(--c-border-300);
+  box-shadow: var(--sh-md);
+  transform: translateY(-2px);
+}

@@ -1,0 +1,11 @@
+<button [type]="type()" [disabled]="disabled() || loading()">
+  @if (loading()) {
+    <app-icon name="loader" [size]="iconSize()" />
+  } @else if (iconLeft()) {
+    <app-icon [name]="iconLeft()!" [size]="iconSize()" />
+  }
+  <ng-content />
+  @if (iconRight() && !loading()) {
+    <app-icon [name]="iconRight()!" [size]="iconSize()" />
+  }
+</button>

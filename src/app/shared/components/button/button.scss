@@ -1,0 +1,108 @@
+:host {
+  display: inline-flex;
+}
+
+:host([fullwidth]) {
+  display: flex;
+  width: 100%;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  width: 100%;
+  border-radius: var(--r-md);
+  border: 1px solid transparent;
+  font-family: inherit;
+  font-weight: var(--fw-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background var(--t-fast),
+    color var(--t-fast),
+    border-color var(--t-fast),
+    box-shadow var(--t-fast);
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: var(--sh-focus);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+:host([size='sm']) button {
+  padding: 6px 12px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+:host([size='md']) button {
+  padding: 10px 16px;
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+}
+
+:host([size='lg']) button {
+  padding: 14px 24px;
+  font-size: var(--fs-lg);
+  line-height: var(--lh-lg);
+}
+
+:host([variant='primary']) button {
+  background: var(--c-accent-500);
+  color: #fff;
+}
+
+:host([variant='primary']) button:hover:not(:disabled) {
+  background: var(--c-accent-600);
+}
+
+:host([variant='primary']) button:active:not(:disabled) {
+  background: var(--c-accent-700);
+}
+
+:host([variant='secondary']) button {
+  background: var(--c-surface);
+  color: var(--c-text-900);
+  border-color: var(--c-border-300);
+}
+
+:host([variant='secondary']) button:hover:not(:disabled) {
+  background: var(--c-surface-alt);
+  border-color: var(--c-text-400);
+}
+
+:host([variant='ghost']) button {
+  background: transparent;
+  color: var(--c-text-700);
+}
+
+:host([variant='ghost']) button:hover:not(:disabled) {
+  background: var(--c-surface-alt);
+  color: var(--c-text-900);
+}
+
+:host([variant='danger']) button {
+  background: var(--c-danger);
+  color: #fff;
+}
+
+:host([variant='danger']) button:hover:not(:disabled) {
+  background: #dc2626;
+}
+
+:host([loading]) app-icon {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,21 @@
+@if (!consent.accepted()) {
+  <aside role="dialog" aria-label="Süti beállítások">
+    <p>
+      A Besi a működéshez szükséges sütiket használ. Marketing- vagy
+      külső nyomkövető süti nincs.
+      <a routerLink="/adatvedelem">Részletek</a>
+    </p>
+    <div data-role="actions">
+      <button type="button" (click)="consent.acceptNecessary()">
+        Csak a szükségeseket
+      </button>
+      <button
+        type="button"
+        data-style="primary"
+        (click)="consent.acceptAll()"
+      >
+        Elfogadom
+      </button>
+    </div>
+  </aside>
+}

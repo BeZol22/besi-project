@@ -1,0 +1,90 @@
+@use 'mixins' as *;
+
+aside {
+  position: fixed;
+  bottom: var(--sp-3);
+  left: var(--sp-3);
+  right: var(--sp-3);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-200);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-lg);
+  animation: slide-up var(--t-base);
+
+  @include tablet {
+    flex-direction: row;
+    align-items: center;
+    bottom: var(--sp-4);
+    left: var(--sp-4);
+    right: var(--sp-4);
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}
+
+p {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-text-700);
+  flex: 1;
+  line-height: 1.5;
+}
+
+p a {
+  color: var(--c-accent-600);
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+[data-role='actions'] {
+  display: flex;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+button {
+  padding: 8px 14px;
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  background: var(--c-surface);
+  color: var(--c-text-700);
+  border: 1px solid var(--c-border-300);
+  transition:
+    background var(--t-fast),
+    border-color var(--t-fast);
+}
+
+button:hover {
+  background: var(--c-surface-alt);
+  border-color: var(--c-text-400);
+  color: var(--c-text-900);
+}
+
+button[data-style='primary'] {
+  background: var(--c-accent-500);
+  color: #fff;
+  border-color: transparent;
+}
+
+button[data-style='primary']:hover {
+  background: var(--c-accent-600);
+  color: #fff;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

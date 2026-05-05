@@ -1,0 +1,68 @@
+<nav data-role="breadcrumb" aria-label="Útvonal">
+  <a routerLink="/">Főoldal</a>
+  <span>›</span>
+  <a routerLink="/kereses">Tanárok</a>
+  <span>›</span>
+  <span>{{ headline() }}</span>
+</nav>
+
+<header data-role="hero">
+  <h1>{{ headline() }} Magyarországon</h1>
+  <p data-role="lead">{{ intro() }}</p>
+  <p data-role="count">
+    <strong>{{ totalCount() }}</strong> aktív tanár · ingyenes
+    üzenetküldés
+  </p>
+  <a
+    [routerLink]="['/kereses']"
+    [queryParams]="{ subjects: subjectId() }"
+    data-role="cta"
+  >
+    Mind a {{ totalCount() }} tanár megtekintése
+    <app-icon name="arrow-right" [size]="16" />
+  </a>
+</header>
+
+<section>
+  <h2>Kiemelt tanárok</h2>
+  @if (loading()) {
+    <ul data-role="grid">
+      @for (_ of skeletons; track $index) {
+        <li><app-skeleton variant="card" height="200px" /></li>
+      }
+    </ul>
+  } @else if (visibleTeachers().length > 0) {
+    <ul data-role="grid">
+      @for (t of visibleTeachers(); track t.id) {
+        <li><app-teacher-card [teacher]="t" /></li>
+      }
+    </ul>
+    @if (totalCount() > visibleTeachers().length) {
+      <a
+        [routerLink]="['/kereses']"
+        [queryParams]="{ subjects: subjectId() }"
+        data-role="more"
+      >
+        További {{ totalCount() - visibleTeachers().length }} tanár →
+      </a>
+    }
+  } @else {
+    <p data-role="empty">
+      Egyelőre nincs tanár ebben a kategóriában — nézd meg a
+      <a routerLink="/kereses">teljes keresőt</a>.
+    </p>
+  }
+</section>
+
+<section data-section="cta-strip">
+  <h2>{{ headline() }} — magabiztos kezekben</h2>
+  <p>
+    A Besin minden tanár saját profillal, óradíjjal és bemutatkozással
+    érhető el. Üzenj annak, akit szimpatikusnak találsz, kérdezd meg, ami
+    érdekel — minden ingyenes és kötelezettség nélkül.
+  </p>
+  <a routerLink="/hogyan-mukodik" data-role="link">
+    Hogyan működik a Besi?
+    <app-icon name="arrow-right" [size]="16" />
+  </a>
+</section>

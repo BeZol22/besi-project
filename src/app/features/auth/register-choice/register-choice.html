@@ -1,0 +1,29 @@
+<h1>Csatlakozz a Besihez</h1>
+<p data-role="lead">Először mondd el, ki vagy.</p>
+
+<div data-role="cards">
+  <a
+    [routerLink]="['/regisztracio/diak']"
+    [queryParams]="returnToParams()"
+    queryParamsHandling="merge"
+  >
+    <app-icon name="user" [size]="32" />
+    <strong>Diák vagyok</strong>
+    <p>Tanárt keresek.</p>
+    <small>Ingyenes regisztráció · 1 perc</small>
+  </a>
+  <a
+    [routerLink]="['/regisztracio/tanar']"
+    [queryParams]="returnToParams()"
+    queryParamsHandling="merge"
+  >
+    <app-icon name="users" [size]="32" />
+    <strong>Tanár vagyok</strong>
+    <p>Diákokat keresek.</p>
+    <small>Ingyenes a 100. tanárig</small>
+  </a>
+</div>
+
+<p data-role="hint">
+  Van már fiókod? <a routerLink="/bejelentkezes">Bejelentkezés</a>
+</p>

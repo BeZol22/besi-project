@@ -1,0 +1,164 @@
+@if (loading() && !teacher()) {
+  <header data-role="hero">
+    <app-skeleton width="120px" height="120px" />
+    <div data-role="hero-info">
+      <app-skeleton variant="text" width="240px" height="32px" />
+      <app-skeleton variant="text" width="180px" height="20px" />
+      <app-skeleton variant="text" width="160px" height="20px" />
+    </div>
+  </header>
+} @else if (notFound()) {
+  <section data-role="not-found">
+    <app-icon name="search" [size]="48" />
+    <h1>Nem találom ezt a tanárt.</h1>
+    <p>A profil törölve lett, vagy a link elavult.</p>
+    <a routerLink="/kereses">← Vissza a keresésre</a>
+  </section>
+} @else if (teacher(); as t) {
+  <header data-role="hero">
+    <app-avatar
+      [src]="t.photoUrl"
+      [name]="fullName()"
+      [alt]="fullName() + ' profilképe'"
+      size="xl"
+    />
+    <div data-role="hero-info">
+      <h1>{{ fullName() }}</h1>
+      <p data-role="meta">
+        {{ subjectNames()[0] }}
+        @if (mainCity()) { · {{ mainCity() }} }
+        @if (t.online && mainCity() !== 'Online') {
+          · <span data-role="online">Online is</span>
+        }
+      </p>
+      <div data-role="badges">
+        @if (tier() === 'premium') {
+          <app-badge variant="accent">Premium tanár</app-badge>
+        }
+        @if (lastActiveLabel(); as la) {
+          <app-badge variant="success">Aktív {{ la }}</app-badge>
+        }
+        <app-badge variant="neutral">Tag {{ memberSinceLabel() }} óta</app-badge>
+      </div>
+    </div>
+  </header>
+
+  <div data-role="content">
+    <main>
+      <section>
+        <h2>Bemutatkozás</h2>
+        <p data-role="bio">{{ t.bio }}</p>
+      </section>
+
+      <section>
+        <h2>Tantárgyak</h2>
+        <ul data-role="subjects">
+          @for (s of t.subjects; track s.subjectId) {
+            <li>
+              <strong>{{ subjectName(s.subjectId) }}</strong>
+              <small>{{ levelLabels(s.levels) }}</small>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section>
+        <h2>Beszélt nyelvek</h2>
+        <ul data-role="languages">
+          @for (lang of t.languages; track lang) {
+            <li><app-tag>{{ lang }}</app-tag></li>
+          }
+        </ul>
+      </section>
+
+      <section>
+        <h2>Végzettség & tapasztalat</h2>
+        <ul data-role="qualifications">
+          @for (q of t.qualifications; track q) {
+            <li>
+              <app-icon name="check-circle" [size]="18" />
+              <span>{{ q }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+    </main>
+
+    <aside>
+      <div data-role="contact-card">
+        <strong>{{ priceRange() }}</strong>
+        <small>Óradíj — egyezhetsz vele üzenetben.</small>
+        <app-button [fullWidth]="true" iconLeft="mail" (click)="onContactClick()">
+          Üzenj neki
+        </app-button>
+        <ul>
+          <li>
+            <app-icon name="check-circle" [size]="16" />
+            <span>{{ responseTimeLabel() }}</span>
+          </li>
+          @if (t.online) {
+            <li>
+              <app-icon name="globe" [size]="16" />
+              <span>Online órákat is vállal</span>
+            </li>
+          }
+          <li>
+            <app-icon name="user" [size]="16" />
+            <span>Tag {{ memberSinceLabel() }} óta</span>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+}
+
+<app-modal [(open)]="messageModalOpen" [title]="modalTitle()" size="md">
+  @if (auth.isAuthenticated()) {
+    <ng-container>
+      <p data-role="modal-intro">
+        {{ teacher()?.firstName }} {{ responseTimeLabel().toLowerCase() }}.
+      </p>
+      <app-textarea
+        label="Üzenet"
+        placeholder="Mondd, miben kérnél segítséget, és mire gondoltál (időpont, óradíj…)"
+        [rows]="6"
+        [(value)]="messageBody"
+        hint="Ne oszd meg a telefonszámod, e-mailed vagy linket — automatikusan szűrjük."
+        [error]="messageError()"
+      />
+    </ng-container>
+  } @else {
+    <p data-role="modal-intro">
+      Az üzenet küldéshez jelentkezz be vagy regisztrálj — kb. 1 perc.
+      Csatlakozás után visszahozunk ide, és folytathatod az üzenetet.
+    </p>
+  }
+
+  @if (auth.isAuthenticated()) {
+    <ng-container modal-footer>
+      <app-button variant="ghost" (click)="messageModalOpen.set(false)">
+        Mégse
+      </app-button>
+      <app-button [loading]="sending()" (click)="onSendMessage()">
+        Küldés
+      </app-button>
+    </ng-container>
+  } @else {
+    <ng-container modal-footer>
+      <a
+        routerLink="/bejelentkezes"
+        [queryParams]="{ returnTo: returnUrl() }"
+        data-style="text"
+      >
+        Bejelentkezés
+      </a>
+      <a
+        routerLink="/regisztracio/diak"
+        [queryParams]="{ returnTo: returnUrl() }"
+        data-style="primary"
+      >
+        Csatlakozz
+      </a>
+    </ng-container>
+  }
+</app-modal>

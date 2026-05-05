@@ -1,0 +1,16 @@
+@if (label()) {
+  <label>{{ label() }}</label>
+}
+<textarea
+  [placeholder]="placeholder()"
+  [disabled]="disabled()"
+  [value]="value()"
+  [rows]="rows()"
+  [attr.maxlength]="maxLength()"
+  (input)="onInput($event)"
+></textarea>
+@if (error()) {
+  <small data-role="error">{{ error() }}</small>
+} @else if (hint()) {
+  <small data-role="hint">{{ hint() }}</small>
+}

@@ -1,0 +1,80 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  text-align: center;
+}
+
+h1 {
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-2xl);
+}
+
+[data-role='lead'] {
+  color: var(--c-text-500);
+  margin-bottom: var(--sp-3);
+}
+
+[data-role='cards'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: var(--sp-4) 0;
+}
+
+[data-role='cards'] a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: var(--sp-6);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-200);
+  border-radius: var(--r-lg);
+  color: var(--c-text-900);
+  transition:
+    border-color var(--t-fast),
+    transform var(--t-fast),
+    box-shadow var(--t-fast);
+}
+
+[data-role='cards'] a:hover {
+  border-color: var(--c-accent-300);
+  transform: translateY(-2px);
+  box-shadow: var(--sh-md);
+  color: var(--c-text-900);
+}
+
+[data-role='cards'] app-icon {
+  color: var(--c-accent-600);
+  margin-bottom: var(--sp-2);
+}
+
+[data-role='cards'] strong {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+}
+
+[data-role='cards'] p {
+  font-size: var(--fs-base);
+  color: var(--c-text-700);
+}
+
+[data-role='cards'] small {
+  font-size: var(--fs-xs);
+  color: var(--c-text-500);
+  margin-top: var(--sp-1);
+}
+
+[data-role='hint'] {
+  font-size: var(--fs-sm);
+  color: var(--c-text-500);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--c-border-200);
+}
+
+[data-role='hint'] a {
+  color: var(--c-accent-600);
+  font-weight: var(--fw-medium);
+}

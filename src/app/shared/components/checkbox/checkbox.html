@@ -1,0 +1,16 @@
+<label>
+  <input
+    type="checkbox"
+    [checked]="checked()"
+    [disabled]="disabled()"
+    (change)="onChange($event)"
+  />
+  <span data-role="box">
+    @if (checked()) {
+      <app-icon name="check" [size]="14" />
+    }
+  </span>
+  @if (label()) {
+    <span data-role="text">{{ label() }}</span>
+  }
+</label>

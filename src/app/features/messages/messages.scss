@@ -1,0 +1,116 @@
+@use 'mixins' as *;
+
+:host {
+  display: grid;
+  grid-template-columns: 1fr;
+  height: calc(100vh - 64px);
+  background: var(--c-surface);
+
+  @include desktop {
+    grid-template-columns: 360px 1fr;
+  }
+}
+
+aside {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--c-border-200);
+  background: var(--c-surface);
+  overflow-y: auto;
+}
+
+aside header {
+  padding: var(--sp-4) var(--sp-5);
+  border-bottom: 1px solid var(--c-border-200);
+  position: sticky;
+  top: 0;
+  background: var(--c-surface);
+  z-index: 1;
+}
+
+aside h1 {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-xl);
+}
+
+aside ul {
+  display: flex;
+  flex-direction: column;
+}
+
+ul[data-role='skeletons'] {
+  padding: var(--sp-3) var(--sp-4);
+  gap: var(--sp-4);
+}
+
+ul[data-role='skeletons'] li {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+ul[data-role='skeletons'] li > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+[data-role='empty-list'] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--sp-2);
+  padding: var(--sp-12) var(--sp-4);
+  color: var(--c-text-500);
+}
+
+[data-role='empty-list'] app-icon {
+  color: var(--c-text-400);
+  margin-bottom: var(--sp-2);
+}
+
+[data-role='empty-list'] p {
+  color: var(--c-text-900);
+  font-weight: var(--fw-medium);
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  background: var(--c-surface-alt);
+  position: relative;
+  min-height: 0;
+}
+
+[data-role='empty'] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: var(--sp-2);
+  padding: var(--sp-8);
+  text-align: center;
+  color: var(--c-text-500);
+}
+
+[data-role='empty'] app-icon {
+  color: var(--c-text-400);
+}
+
+[data-role='empty'] h3 {
+  color: var(--c-text-900);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-xl);
+}
+
+@media (max-width: 1023px) {
+  :host:not([thread-open]) section {
+    display: none;
+  }
+  :host[thread-open] aside {
+    display: none;
+  }
+}

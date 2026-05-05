@@ -1,0 +1,114 @@
+@if (auth.currentUser(); as u) {
+  <header data-role="hero">
+    <app-avatar size="xl" [name]="fullName()" />
+    <div>
+      <h1>{{ fullName() }}</h1>
+      <p>{{ u.email }}</p>
+      <div data-role="badges">
+        <app-badge variant="accent">{{ roleLabel() }}</app-badge>
+        @if (u.role === 'teacher') {
+          <app-badge variant="warning">Profil ellenőrzés alatt</app-badge>
+        }
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <header>
+      <h2>Adataid</h2>
+      @if (!editing()) {
+        <button type="button" (click)="startEdit()" data-role="edit">
+          <app-icon name="edit" [size]="16" />
+          Szerkesztés
+        </button>
+      }
+    </header>
+    @if (editing()) {
+      <form (submit)="$event.preventDefault(); saveName()">
+        <div data-role="row">
+          <app-text-input
+            label="Vezetéknév"
+            [value]="lastName()"
+            (valueChange)="lastName.set($event)"
+          />
+          <app-text-input
+            label="Keresztnév"
+            [value]="firstName()"
+            (valueChange)="firstName.set($event)"
+          />
+        </div>
+        <div data-role="actions">
+          <app-button variant="ghost" (click)="cancelEdit()">Mégse</app-button>
+          <app-button type="submit" [loading]="savingName()">Mentés</app-button>
+        </div>
+      </form>
+    } @else {
+      <dl>
+        <dt>Vezetéknév</dt>
+        <dd>{{ u.lastName }}</dd>
+        <dt>Keresztnév</dt>
+        <dd>{{ u.firstName }}</dd>
+        <dt>E-mail</dt>
+        <dd>{{ u.email }}</dd>
+      </dl>
+    }
+  </section>
+
+  <section>
+    <header>
+      <h2>Tevékenység</h2>
+    </header>
+    <ul data-role="stats">
+      <li>
+        <a routerLink="/uzenetek">
+          <app-icon name="message" [size]="20" />
+          <div>
+            <strong>{{ threadCount() }}</strong>
+            <small>beszélgetés</small>
+          </div>
+          <app-icon name="arrow-right" [size]="16" />
+        </a>
+      </li>
+    </ul>
+  </section>
+
+  @if (u.role === 'teacher') {
+    <section>
+      <header>
+        <h2>Tanári profilod</h2>
+      </header>
+      <div data-role="callout">
+        <app-icon name="info" [size]="20" />
+        <p>
+          A tanári profilod ellenőrzés alatt van. Hamarosan szerkesztheted
+          itt a tantárgyaidat, óradíjadat és bemutatkozásodat.
+        </p>
+      </div>
+    </section>
+  }
+
+  <section>
+    <header>
+      <h2>Beállítások</h2>
+    </header>
+    <ul data-role="settings">
+      <li>
+        <app-checkbox
+          [checked]="emailNotifications()"
+          (checkedChange)="emailNotifications.set($event)"
+          label="E-mail értesítések új üzenetekről"
+        />
+      </li>
+    </ul>
+  </section>
+
+  <section data-role="danger">
+    <header>
+      <h2>Fiók</h2>
+    </header>
+    <button type="button" (click)="logout()" data-role="logout">
+      <app-icon name="log-out" [size]="18" />
+      Kijelentkezés
+    </button>
+  </section>
+}

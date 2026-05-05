@@ -1,0 +1,32 @@
+<h1>Hogyan működik?</h1>
+<p>Egyszerű — három lépés mindkét oldalról.</p>
+
+<h2>Diákoknak</h2>
+<ol data-role="steps">
+  @for (s of stepsForStudents; track s.title; let i = $index) {
+    <li>
+      <span data-role="num">{{ i + 1 }}</span>
+      <app-icon [name]="s.icon" [size]="32" />
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.desc }}</p>
+    </li>
+  }
+</ol>
+
+<h2>Tanároknak</h2>
+<ol data-role="steps">
+  @for (s of stepsForTeachers; track s.title; let i = $index) {
+    <li>
+      <span data-role="num">{{ i + 1 }}</span>
+      <app-icon [name]="s.icon" [size]="32" />
+      <h3>{{ s.title }}</h3>
+      <p>{{ s.desc }}</p>
+    </li>
+  }
+</ol>
+
+<h2>Készen állsz?</h2>
+<p>
+  <a routerLink="/kereses">Találd meg a tanárodat</a>, vagy ha tanítanál,
+  <a routerLink="/regisztracio/tanar">csatlakozz tanárként</a>.
+</p>

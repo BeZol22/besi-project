@@ -1,0 +1,19 @@
+:host {
+  display: block;
+  border-top: 1px solid var(--c-border-200);
+  background: var(--c-surface);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  align-items: flex-end;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+app-textarea {
+  width: 100%;
+}

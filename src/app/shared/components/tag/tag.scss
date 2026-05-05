@@ -1,0 +1,41 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  padding: 4px 12px;
+  border-radius: var(--r-full);
+  background: var(--c-surface-alt);
+  color: var(--c-text-700);
+  border: 1px solid var(--c-border-200);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+:host([removable]) {
+  padding-right: 6px;
+}
+
+:host([variant='filter']) {
+  background: var(--c-accent-100);
+  color: var(--c-accent-700);
+  border-color: transparent;
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--r-full);
+  color: inherit;
+  opacity: 0.7;
+  transition:
+    opacity var(--t-fast),
+    background var(--t-fast);
+}
+
+button:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.06);
+}

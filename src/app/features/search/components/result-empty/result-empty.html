@@ -1,0 +1,8 @@
+<app-icon name="search" [size]="48" />
+<h3>Nincs találat</h3>
+@if (hasFilters()) {
+  <p>Próbáld meg kevesebb szűrővel — biztos van valaki, akit megtalálsz.</p>
+  <app-button variant="secondary" (click)="clear.emit()">Szűrők törlése</app-button>
+} @else {
+  <p>Nincsenek tanárok a rendszerben.</p>
+}

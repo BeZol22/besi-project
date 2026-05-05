@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+
+label {
+  display: block;
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-700);
+}
+
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-300);
+  border-radius: var(--r-md);
+  color: var(--c-text-900);
+  font-family: inherit;
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  resize: vertical;
+  min-height: 80px;
+  transition:
+    border-color var(--t-fast),
+    box-shadow var(--t-fast);
+}
+
+textarea::placeholder {
+  color: var(--c-text-400);
+}
+
+textarea:hover:not(:disabled) {
+  border-color: var(--c-text-400);
+}
+
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--c-accent-500);
+  box-shadow: var(--sh-focus);
+}
+
+textarea:disabled {
+  background: var(--c-surface-alt);
+  color: var(--c-text-500);
+  cursor: not-allowed;
+  resize: none;
+}
+
+:host([invalid]) textarea {
+  border-color: var(--c-danger);
+}
+
+:host([invalid]) textarea:focus-visible {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+small {
+  display: block;
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+small[data-role='error'] {
+  color: var(--c-danger);
+}
+
+small[data-role='hint'] {
+  color: var(--c-text-500);
+}

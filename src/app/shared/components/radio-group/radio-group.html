@@ -1,0 +1,14 @@
+@for (opt of options(); track opt.value) {
+  <label>
+    <input
+      type="radio"
+      [name]="name()"
+      [value]="opt.value"
+      [checked]="value() === opt.value"
+      [disabled]="disabled()"
+      (change)="onSelect(opt)"
+    />
+    <span data-role="dot"></span>
+    <span data-role="text">{{ opt.label }}</span>
+  </label>
+}

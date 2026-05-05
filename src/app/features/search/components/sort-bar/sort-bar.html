@@ -1,0 +1,23 @@
+<header>
+  <p>
+    <strong>{{ total() }}</strong>
+    {{ total() === 1 ? 'tanár' : 'tanár' }}
+  </p>
+  <app-select
+    [options]="sortOptions"
+    [value]="sort()"
+    (valueChange)="onSortChange($event)"
+    size="sm"
+  />
+</header>
+
+@if (chips().length) {
+  <div data-role="chips">
+    @for (c of chips(); track c.id) {
+      <app-tag variant="filter" [removable]="true" (remove)="chipRemove.emit(c.id)">
+        {{ c.label }}
+      </app-tag>
+    }
+    <button type="button" (click)="clearAll.emit()">Mind törlése</button>
+  </div>
+}

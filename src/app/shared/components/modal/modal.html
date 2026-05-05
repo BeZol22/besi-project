@@ -1,0 +1,25 @@
+@if (open()) {
+  <div data-role="backdrop" (click)="onBackdropClick()"></div>
+  <section
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="title() ? 'modal-title' : null"
+  >
+    <header>
+      @if (title()) {
+        <h3 id="modal-title">{{ title() }}</h3>
+      } @else {
+        <span></span>
+      }
+      <button type="button" (click)="close()" aria-label="Bezárás">
+        <app-icon name="x" [size]="20" />
+      </button>
+    </header>
+    <div data-role="body">
+      <ng-content />
+    </div>
+    <footer>
+      <ng-content select="[modal-footer]" />
+    </footer>
+  </section>
+}

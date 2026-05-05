@@ -1,0 +1,46 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  border-radius: var(--r-full);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+}
+
+:host([size='sm']) {
+  padding: 2px 8px;
+  font-size: var(--fs-xs);
+  line-height: var(--lh-xs);
+}
+
+:host([size='md']) {
+  padding: 4px 10px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+:host([variant='neutral']) {
+  background: var(--c-surface-alt);
+  color: var(--c-text-700);
+  border: 1px solid var(--c-border-200);
+}
+
+:host([variant='success']) {
+  background: rgba(16, 185, 129, 0.1);
+  color: #047857;
+}
+
+:host([variant='warning']) {
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+}
+
+:host([variant='danger']) {
+  background: rgba(239, 68, 68, 0.1);
+  color: #b91c1c;
+}
+
+:host([variant='accent']) {
+  background: var(--c-accent-100);
+  color: var(--c-accent-700);
+}

@@ -1,0 +1,86 @@
+@use 'mixins' as *;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-surface);
+  border-bottom: 1px solid var(--c-border-200);
+  flex-shrink: 0;
+}
+
+[data-role='back'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-md);
+  color: var(--c-text-700);
+  transition: background var(--t-fast);
+
+  @include desktop {
+    display: none;
+  }
+}
+
+[data-role='back']:hover {
+  background: var(--c-surface-alt);
+}
+
+[data-role='who'] {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 4px 8px;
+  border-radius: var(--r-md);
+  color: var(--c-text-900);
+  transition: background var(--t-fast);
+}
+
+[data-role='who']:hover {
+  background: var(--c-surface-alt);
+  color: var(--c-text-900);
+}
+
+[data-role='who'] > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+[data-role='who'] strong {
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+  @include truncate;
+}
+
+[data-role='who'] small {
+  font-size: var(--fs-xs);
+  color: var(--c-text-500);
+}
+
+[data-role='messages'] {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-4) var(--sp-2);
+}
+
+[data-role='empty'] {
+  margin: auto;
+  padding: var(--sp-8);
+  text-align: center;
+  color: var(--c-text-500);
+}

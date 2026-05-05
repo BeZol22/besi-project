@@ -1,0 +1,70 @@
+<a routerLink="/" data-role="logo">Besi</a>
+
+<nav aria-label="Fő navigáció">
+  <a routerLink="/kereses" routerLinkActive="active">Tanárok</a>
+  <a routerLink="/hogyan-mukodik" routerLinkActive="active">Hogyan működik</a>
+</nav>
+
+<div data-role="actions">
+  @if (auth.isAuthenticated()) {
+    <a routerLink="/uzenetek" data-role="messages" aria-label="Üzenetek">
+      <app-icon name="mail" [size]="20" />
+    </a>
+    <a routerLink="/profil" data-role="user">
+      <app-avatar size="sm" [name]="userName()" />
+      <span>{{ auth.currentUser()?.firstName }}</span>
+    </a>
+    <button
+      type="button"
+      (click)="logout()"
+      data-role="logout"
+      aria-label="Kijelentkezés"
+    >
+      <app-icon name="log-out" [size]="20" />
+    </button>
+  } @else {
+    <a routerLink="/bejelentkezes" data-style="text">Bejelentkezés</a>
+    <a routerLink="/regisztracio" data-style="primary">Csatlakozz</a>
+  }
+  <button
+    type="button"
+    (click)="toggleMobile()"
+    [attr.aria-label]="mobileOpen() ? 'Menü bezárása' : 'Menü megnyitása'"
+    [attr.aria-expanded]="mobileOpen()"
+    data-role="hamburger"
+  >
+    <app-icon [name]="mobileOpen() ? 'x' : 'menu'" [size]="24" />
+  </button>
+</div>
+
+@if (mobileOpen()) {
+  <div data-role="backdrop" (click)="closeMobile()"></div>
+  <aside aria-label="Mobilmenü">
+    @if (auth.isAuthenticated()) {
+      <div data-role="user-strip">
+        <app-avatar size="md" [name]="userName()" />
+        <div>
+          <strong>{{ auth.currentUser()?.firstName }}</strong>
+          <small>{{ auth.currentUser()?.email }}</small>
+        </div>
+      </div>
+    }
+    <nav>
+      <a routerLink="/kereses" routerLinkActive="active">Tanárok</a>
+      <a routerLink="/hogyan-mukodik" routerLinkActive="active">Hogyan működik</a>
+      @if (auth.isAuthenticated()) {
+        <a routerLink="/uzenetek" routerLinkActive="active">Üzenetek</a>
+        <a routerLink="/profil" routerLinkActive="active">Profil</a>
+      }
+    </nav>
+    @if (auth.isAuthenticated()) {
+      <button type="button" (click)="logout()" data-role="logout-mobile">
+        <app-icon name="log-out" [size]="18" />
+        Kijelentkezés
+      </button>
+    } @else {
+      <a routerLink="/bejelentkezes" data-style="text">Bejelentkezés</a>
+      <a routerLink="/regisztracio" data-style="primary">Csatlakozz</a>
+    }
+  </aside>
+}

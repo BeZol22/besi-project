@@ -1,0 +1,20 @@
+<a
+  [routerLink]="['/uzenetek', thread().id]"
+  routerLinkActive="active"
+>
+  <app-avatar
+    [src]="teacher()?.photoUrl"
+    [name]="fullName()"
+    size="md"
+  />
+  <div data-role="info">
+    <header>
+      <strong>{{ fullName() }}</strong>
+      <small>{{ timeLabel() }}</small>
+    </header>
+    <p>{{ preview() }}</p>
+  </div>
+  @if (thread().unreadForStudent > 0) {
+    <app-badge variant="accent" size="sm">{{ thread().unreadForStudent }}</app-badge>
+  }
+</a>

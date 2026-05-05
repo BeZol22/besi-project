@@ -1,0 +1,16 @@
+@use 'mixins' as *;
+
+:host {
+  @include article-container;
+}
+
+[data-role='draft-notice'] {
+  padding: var(--sp-3) var(--sp-4);
+  margin-bottom: var(--sp-6);
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  border-radius: var(--r-md);
+  color: var(--c-text-700);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}

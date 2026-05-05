@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  background: linear-gradient(
+    90deg,
+    var(--c-border-200) 0%,
+    var(--c-surface-alt) 50%,
+    var(--c-border-200) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--r-md);
+}
+
+:host([variant='text']) {
+  height: 1em;
+  border-radius: var(--r-sm);
+}
+
+:host([variant='avatar']) {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--r-full);
+}
+
+:host([variant='card']) {
+  height: 200px;
+  border-radius: var(--r-lg);
+}
+
+:host([variant='button']) {
+  height: 40px;
+  width: 120px;
+  border-radius: var(--r-md);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

@@ -1,0 +1,76 @@
+:host {
+  display: block;
+}
+
+label {
+  display: block;
+  margin-bottom: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-700);
+}
+
+input {
+  width: 100%;
+  padding: 10px 14px;
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-300);
+  border-radius: var(--r-md);
+  color: var(--c-text-900);
+  font-family: inherit;
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  transition:
+    border-color var(--t-fast),
+    box-shadow var(--t-fast);
+}
+
+input::placeholder {
+  color: var(--c-text-400);
+}
+
+input:hover:not(:disabled) {
+  border-color: var(--c-text-400);
+}
+
+input:focus-visible {
+  outline: none;
+  border-color: var(--c-accent-500);
+  box-shadow: var(--sh-focus);
+}
+
+input:disabled {
+  background: var(--c-surface-alt);
+  color: var(--c-text-500);
+  cursor: not-allowed;
+}
+
+:host([size='sm']) input {
+  padding: 6px 10px;
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+:host([invalid]) input {
+  border-color: var(--c-danger);
+}
+
+:host([invalid]) input:focus-visible {
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
+}
+
+small {
+  display: block;
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+}
+
+small[data-role='error'] {
+  color: var(--c-danger);
+}
+
+small[data-role='hint'] {
+  color: var(--c-text-500);
+}

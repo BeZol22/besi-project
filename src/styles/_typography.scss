@@ -1,0 +1,57 @@
+html {
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  color: var(--c-text-900);
+  background: var(--c-bg);
+}
+
+h1 {
+  font-size: var(--fs-4xl);
+  line-height: var(--lh-4xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: var(--fs-3xl);
+  line-height: var(--lh-3xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-2xl);
+  font-weight: var(--fw-semibold);
+}
+
+h4 {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-xl);
+  font-weight: var(--fw-semibold);
+}
+
+p {
+  color: var(--c-text-700);
+}
+
+small {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--c-text-500);
+}
+
+a {
+  color: var(--c-accent-600);
+  transition: color var(--t-fast);
+
+  &:hover {
+    color: var(--c-accent-700);
+  }
+}
+
+::selection {
+  background: var(--c-accent-100);
+  color: var(--c-text-900);
+}

@@ -1,0 +1,127 @@
+@use 'mixins' as *;
+
+:host {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--sp-3) var(--sp-4);
+  padding: var(--sp-5);
+  background: var(--c-surface);
+  border: 1px solid var(--c-border-200);
+  border-radius: var(--r-lg);
+  transition:
+    border-color var(--t-base),
+    box-shadow var(--t-base);
+
+  @include tablet {
+    grid-template-columns: auto 1fr auto;
+    gap: var(--sp-4) var(--sp-5);
+    padding: var(--sp-6);
+  }
+}
+
+:host:hover {
+  border-color: var(--c-border-300);
+  box-shadow: var(--sh-md);
+}
+
+[data-role='avatar-link'] {
+  display: block;
+  align-self: start;
+}
+
+[data-role='info'] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+h3 {
+  font-size: var(--fs-lg);
+  line-height: var(--lh-lg);
+  font-weight: var(--fw-semibold);
+}
+
+h3 > a {
+  color: var(--c-text-900);
+  transition: color var(--t-fast);
+}
+
+h3 > a:hover {
+  color: var(--c-accent-600);
+}
+
+[data-role='meta'] {
+  font-size: var(--fs-sm);
+  color: var(--c-text-500);
+}
+
+[data-role='online'] {
+  color: var(--c-accent-700);
+  font-weight: var(--fw-medium);
+}
+
+[data-role='bio'] {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  color: var(--c-text-700);
+  @include truncate(2);
+}
+
+ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin-top: var(--sp-1);
+}
+
+[data-role='aside'] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  grid-column: 1 / -1;
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--c-border-200);
+
+  @include tablet {
+    grid-column: auto;
+    align-items: flex-end;
+    text-align: right;
+    padding-top: 0;
+    border-top: none;
+    min-width: 180px;
+  }
+}
+
+[data-role='aside'] strong {
+  font-size: var(--fs-base);
+  line-height: var(--lh-base);
+  font-weight: var(--fw-semibold);
+  color: var(--c-text-900);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-role='aside'] small {
+  font-size: var(--fs-xs);
+  color: var(--c-text-500);
+}
+
+[data-role='cta'] {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: auto;
+  padding: 8px 14px;
+  background: var(--c-accent-500);
+  color: #fff;
+  border-radius: var(--r-md);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  transition: background var(--t-fast);
+}
+
+[data-role='cta']:hover {
+  background: var(--c-accent-600);
+  color: #fff;
+}

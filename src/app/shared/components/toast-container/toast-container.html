@@ -1,0 +1,9 @@
+@for (t of toasts(); track t.id) {
+  <article role="status" [attr.data-variant]="t.variant">
+    <app-icon [name]="iconFor(t.variant)" [size]="20" />
+    <p>{{ t.message }}</p>
+    <button type="button" (click)="dismiss(t.id)" aria-label="Bezárás">
+      <app-icon name="x" [size]="16" />
+    </button>
+  </article>
+}

@@ -1,0 +1,43 @@
+<aside aria-label="Beszélgetések">
+  <header>
+    <h1>Üzenetek</h1>
+  </header>
+  @if (loading()) {
+    <ul data-role="skeletons">
+      @for (i of [1, 2, 3, 4]; track i) {
+        <li>
+          <app-skeleton variant="avatar" />
+          <div>
+            <app-skeleton variant="text" width="60%" />
+            <app-skeleton variant="text" width="80%" />
+          </div>
+        </li>
+      }
+    </ul>
+  } @else if (isEmpty()) {
+    <div data-role="empty-list">
+      <app-icon name="message" [size]="32" />
+      <p>Még nincs beszélgetésed.</p>
+      <small>Indítsd el az elsőt egy tanár profilján.</small>
+    </div>
+  } @else {
+    <ul>
+      @for (t of threads(); track t.id) {
+        <li>
+          <app-thread-list-item [thread]="t" [preview]="previewFor(t.id)" />
+        </li>
+      }
+    </ul>
+  }
+</aside>
+
+<section>
+  <router-outlet />
+  @if (!threadOpen()) {
+    <div data-role="empty">
+      <app-icon name="message" [size]="48" />
+      <h3>Válassz egy beszélgetést</h3>
+      <p>A bal oldali listából válaszd ki, kinek szeretnél írni.</p>
+    </div>
+  }
+</section>

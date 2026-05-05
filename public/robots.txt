@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /uzenetek
+Disallow: /profil
+Disallow: /bejelentkezes
+Disallow: /regisztracio
+Disallow: /dev/
+Disallow: /kereses
+
+Sitemap: https://besi.hu/sitemap.xml

@@ -1,0 +1,281 @@
+<header>
+  <h1>Komponens galéria</h1>
+  <p>Az összes közös primitív, minden variánssal és állapottal.</p>
+</header>
+
+<section data-section>
+  <h2>Icon</h2>
+  <p>{{ iconNames.length }} ikon a regisztriben.</p>
+  <div data-grid="icons">
+    @for (n of iconNames; track n) {
+      <figure>
+        <app-icon [name]="$any(n)" [size]="24" />
+        <figcaption>{{ n }}</figcaption>
+      </figure>
+    }
+  </div>
+</section>
+
+<section data-section>
+  <h2>Button</h2>
+  <h3>Variánsok</h3>
+  <div data-row>
+    <app-button variant="primary">Primary</app-button>
+    <app-button variant="secondary">Secondary</app-button>
+    <app-button variant="ghost">Ghost</app-button>
+    <app-button variant="danger">Danger</app-button>
+  </div>
+  <h3>Méretek</h3>
+  <div data-row>
+    <app-button size="sm">Small</app-button>
+    <app-button size="md">Medium</app-button>
+    <app-button size="lg">Large</app-button>
+  </div>
+  <h3>Állapotok</h3>
+  <div data-row>
+    <app-button [disabled]="true">Disabled</app-button>
+    <app-button [loading]="true">Mentés…</app-button>
+    <app-button iconLeft="search">Keresés</app-button>
+    <app-button iconRight="arrow-right">Tovább</app-button>
+    <app-button variant="secondary" iconLeft="mail">Üzenj neki</app-button>
+  </div>
+  <h3>Full width</h3>
+  <app-button [fullWidth]="true">Csatlakozz</app-button>
+</section>
+
+<section data-section>
+  <h2>Avatar</h2>
+  <h3>Méretek</h3>
+  <div data-row>
+    <app-avatar size="sm" name="Kovács Anna" />
+    <app-avatar size="md" name="Kovács Anna" />
+    <app-avatar size="lg" name="Kovács Anna" />
+    <app-avatar size="xl" name="Kovács Anna" />
+  </div>
+  <h3>Kép vs. iniciálék</h3>
+  <div data-row>
+    <app-avatar
+      size="lg"
+      src="https://i.pravatar.cc/150?img=47"
+      alt="Profilkép"
+    />
+    <app-avatar size="lg" name="Nagy Béla" />
+    <app-avatar size="lg" name="Szabó Eszter" />
+    <app-avatar size="lg" name="?" />
+  </div>
+  <h3>Variánsok</h3>
+  <div data-row>
+    <app-avatar variant="round" size="lg" name="Tóth Péter" />
+    <app-avatar variant="square" size="lg" name="Tóth Péter" />
+  </div>
+</section>
+
+<section data-section>
+  <h2>Badge</h2>
+  <div data-row>
+    <app-badge variant="neutral">Új</app-badge>
+    <app-badge variant="accent">Premium</app-badge>
+    <app-badge variant="success">Aktív</app-badge>
+    <app-badge variant="warning">Figyelem</app-badge>
+    <app-badge variant="danger">Lejárt</app-badge>
+  </div>
+  <div data-row>
+    <app-badge size="sm" variant="accent">SM</app-badge>
+    <app-badge size="md" variant="accent">MD</app-badge>
+  </div>
+</section>
+
+<section data-section>
+  <h2>Tag</h2>
+  <h3>Statikus</h3>
+  <div data-row>
+    <app-tag>Matematika</app-tag>
+    <app-tag variant="filter">Online</app-tag>
+  </div>
+  <h3>Eltávolítható (filter chip)</h3>
+  <div data-row>
+    @for (t of tagFilters(); track $index; let i = $index) {
+      <app-tag variant="filter" [removable]="true" (remove)="removeTag(i)">
+        {{ t }}
+      </app-tag>
+    }
+    @if (tagFilters().length === 0) {
+      <small>Minden szűrő törölve.</small>
+    }
+  </div>
+</section>
+
+<section data-section>
+  <h2>Card</h2>
+  <h3>Padding variánsok</h3>
+  <div data-grid="cards">
+    <app-card padding="sm">
+      <strong>Small padding</strong>
+      <p>Sűrűbb tartalomhoz.</p>
+    </app-card>
+    <app-card padding="md">
+      <strong>Medium padding</strong>
+      <p>Alapértelmezett, általános használatra.</p>
+    </app-card>
+    <app-card padding="lg">
+      <strong>Large padding</strong>
+      <p>Levegős, kiemelt blokkokhoz.</p>
+    </app-card>
+  </div>
+  <h3>Interactive (hover)</h3>
+  <app-card [interactive]="true">
+    <strong>Vidd a kurzort fölém</strong>
+    <p>Hover alatt árnyék és emelés jelenik meg.</p>
+  </app-card>
+</section>
+
+<section data-section>
+  <h2>Skeleton</h2>
+  <div data-row>
+    <app-skeleton variant="avatar" />
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+      <app-skeleton variant="text" width="60%" />
+      <app-skeleton variant="text" width="80%" />
+      <app-skeleton variant="text" width="40%" />
+    </div>
+  </div>
+  <app-skeleton variant="card" />
+  <div data-row>
+    <app-skeleton variant="button" />
+    <app-skeleton variant="button" width="160px" />
+  </div>
+</section>
+
+<section data-section>
+  <h2>Form: TextInput</h2>
+  <div data-grid="form">
+    <app-text-input label="Email" placeholder="te@pelda.hu" [(value)]="textValue" />
+    <app-text-input
+      label="Jelszó"
+      type="password"
+      placeholder="Min. 8 karakter"
+      hint="Minimum 8 karakter, tartalmazzon számot."
+    />
+    <app-text-input
+      label="Telefonszám"
+      type="tel"
+      placeholder="+36 30 123 4567"
+      error="Érvénytelen formátum."
+    />
+    <app-text-input label="Letiltott" [disabled]="true" value="nem írható" />
+    <app-text-input label="Kicsi" size="sm" placeholder="size='sm'" />
+  </div>
+</section>
+
+<section data-section>
+  <h2>Form: Textarea</h2>
+  <app-textarea
+    label="Üzenet"
+    placeholder="Írd meg, miben kérnél segítséget…"
+    [rows]="5"
+    [(value)]="textareaValue"
+    hint="A megosztott telefonszám és email automatikusan szűrésre kerül."
+  />
+</section>
+
+<section data-section>
+  <h2>Form: Checkbox</h2>
+  <div data-row data-vertical>
+    <app-checkbox label="Online órákat is vállalok" [(checked)]="check1" />
+    <app-checkbox label="Csak hétvégén" [(checked)]="check2" />
+    <app-checkbox label="Letiltott opció" [disabled]="true" />
+  </div>
+</section>
+
+<section data-section>
+  <h2>Form: RadioGroup</h2>
+  <h3>Oszlopos</h3>
+  <app-radio-group
+    name="subject-col"
+    [options]="subjectOptions"
+    [(value)]="radioValue"
+  />
+  <h3>Soros</h3>
+  <app-radio-group
+    name="subject-row"
+    direction="row"
+    [options]="levelOptions"
+    [(value)]="radioValue"
+  />
+</section>
+
+<section data-section>
+  <h2>Form: Select</h2>
+  <div data-grid="form">
+    <app-select
+      [options]="subjectOptions"
+      placeholder="Válassz tantárgyat"
+      [(value)]="selectValue"
+    />
+    <app-select
+      [options]="subjectOptions"
+      placeholder="Letiltott"
+      [disabled]="true"
+    />
+    <app-select
+      [options]="subjectOptions"
+      placeholder="Hibás állapot"
+      [invalid]="true"
+    />
+    <app-select
+      [options]="subjectOptions"
+      placeholder="Kicsi"
+      size="sm"
+    />
+  </div>
+</section>
+
+<section data-section>
+  <h2>Form: RangeSlider</h2>
+  <app-range-slider
+    [min]="0"
+    [max]="20000"
+    [step]="500"
+    [(value)]="priceValue"
+    unit="Ft / óra"
+  />
+</section>
+
+<section data-section>
+  <h2>Pagination</h2>
+  <app-pagination [total]="247" [pageSize]="10" [(current)]="currentPage" />
+  <p>Aktuális oldal: {{ currentPage() }}</p>
+</section>
+
+<section data-section>
+  <h2>Tabs</h2>
+  <app-tabs [tabs]="tabs" [(active)]="activeTab" />
+  <p>Kiválasztva: <strong>{{ activeTab() }}</strong></p>
+</section>
+
+<section data-section>
+  <h2>Modal</h2>
+  <app-button (click)="modalOpen.set(true)">Megnyitás</app-button>
+  <app-modal title="Üzenet küldése" [(open)]="modalOpen" size="md">
+    <p>
+      A modal Esc-re zár, vagy a háttérre kattintva. Ez egy demó tartalom —
+      bármilyen komponenst beleteszel, az ide kerül.
+    </p>
+    <app-text-input label="Tárgy" placeholder="Mondd, miben segíthetek?" />
+    <div modal-footer>
+      <app-button variant="ghost" (click)="modalOpen.set(false)">Mégse</app-button>
+      <app-button (click)="modalOpen.set(false)">Küldés</app-button>
+    </div>
+  </app-modal>
+</section>
+
+<section data-section>
+  <h2>Toast</h2>
+  <p>Kattints és figyeld a jobb alsó sarkot.</p>
+  <div data-row>
+    <app-button variant="secondary" (click)="showToast('success')">Success</app-button>
+    <app-button variant="secondary" (click)="showToast('error')">Error</app-button>
+    <app-button variant="secondary" (click)="showToast('warning')">Warning</app-button>
+    <app-button variant="secondary" (click)="showToast('info')">Info</app-button>
+  </div>
+</section>

@@ -1,0 +1,6 @@
+<span><ng-content /></span>
+@if (removable()) {
+  <button type="button" (click)="remove.emit()" aria-label="Eltávolítás">
+    <app-icon name="x" [size]="14" />
+  </button>
+}

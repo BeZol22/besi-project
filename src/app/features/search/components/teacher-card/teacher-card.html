@@ -1,0 +1,38 @@
+<a [routerLink]="['/tanar', teacher().slug]" data-role="avatar-link" [attr.aria-label]="fullName() + ' profilja'">
+  <app-avatar
+    [src]="teacher().photoUrl"
+    [name]="fullName()"
+    [alt]="fullName() + ' profilképe'"
+    size="lg"
+  />
+</a>
+
+<div data-role="info">
+  <h3>
+    <a [routerLink]="['/tanar', teacher().slug]">{{ fullName() }}</a>
+  </h3>
+  <p data-role="meta">
+    {{ subjectNames()[0] }} · {{ mainCity() }}
+    @if (teacher().online && mainCity() !== 'Online') {
+      · <span data-role="online">Online is</span>
+    }
+  </p>
+  <p data-role="bio">{{ teacher().bio }}</p>
+  <ul>
+    @for (name of subjectNames(); track name) {
+      <li><app-tag>{{ name }}</app-tag></li>
+    }
+  </ul>
+</div>
+
+<div data-role="aside">
+  @if (tier() === 'premium') {
+    <app-badge variant="accent" size="sm">Premium</app-badge>
+  }
+  <strong>{{ priceRange() }}</strong>
+  <small>{{ responseTime() }}</small>
+  <a [routerLink]="['/tanar', teacher().slug]" data-role="cta">
+    Profil & üzenet
+    <app-icon name="arrow-right" [size]="16" />
+  </a>
+</div>

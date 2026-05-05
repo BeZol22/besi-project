@@ -1,0 +1,28 @@
+<button
+  type="button"
+  [disabled]="disabled()"
+  (click)="toggle()"
+  [attr.aria-expanded]="open()"
+  aria-haspopup="listbox"
+>
+  @if (selectedLabel()) {
+    <span>{{ selectedLabel() }}</span>
+  } @else {
+    <span data-role="placeholder">{{ placeholder() }}</span>
+  }
+  <app-icon name="chevron-down" [size]="16" />
+</button>
+@if (open()) {
+  <ul role="listbox">
+    @for (opt of options(); track opt.value; let i = $index) {
+      <li
+        role="option"
+        [attr.aria-selected]="value() === opt.value"
+        [attr.data-highlighted]="i === highlightedIndex() ? '' : null"
+        (click)="selectOption(opt)"
+      >
+        {{ opt.label }}
+      </li>
+    }
+  </ul>
+}

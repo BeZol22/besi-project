@@ -1,0 +1,11 @@
+@for (tab of tabs(); track tab.id) {
+  <button
+    type="button"
+    role="tab"
+    [attr.aria-selected]="active() === tab.id"
+    [attr.data-active]="active() === tab.id ? '' : null"
+    (click)="select(tab)"
+  >
+    {{ tab.label }}
+  </button>
+}

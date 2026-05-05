@@ -1,0 +1,52 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 var(--sp-2);
+  border-radius: var(--r-md);
+  color: var(--c-text-700);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-sm);
+  font-weight: var(--fw-medium);
+  cursor: pointer;
+  transition:
+    background var(--t-fast),
+    color var(--t-fast);
+}
+
+button:hover:not(:disabled):not([data-active]) {
+  background: var(--c-surface-alt);
+  color: var(--c-text-900);
+}
+
+button:focus-visible {
+  outline: none;
+  box-shadow: var(--sh-focus);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button[data-active] {
+  background: var(--c-accent-500);
+  color: #fff;
+}
+
+[data-role='gap'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  color: var(--c-text-400);
+  user-select: none;
+}

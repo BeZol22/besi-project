@@ -1,0 +1,35 @@
+<header>
+  <a routerLink="/uzenetek" data-role="back" aria-label="Vissza">
+    <app-icon name="arrow-left" [size]="20" />
+  </a>
+  @if (teacher(); as t) {
+    <a [routerLink]="['/tanar', t.slug]" data-role="who">
+      <app-avatar [src]="t.photoUrl" [name]="fullName()" size="sm" />
+      <div>
+        <strong>{{ fullName() }}</strong>
+        <small>Profil megtekintése →</small>
+      </div>
+    </a>
+  }
+</header>
+
+<div data-role="messages">
+  @if (loading() && messages().length === 0) {
+    <div data-role="empty">Betöltés…</div>
+  } @else if (messages().length === 0) {
+    <div data-role="empty">
+      Még nincs üzenet. Írj egyet a {{ teacher()?.firstName }}-nak!
+    </div>
+  } @else {
+    @for (m of messages(); track m.id) {
+      <app-message-bubble
+        [body]="m.body"
+        [sentAt]="m.sentAt"
+        [own]="m.fromUserId === userId()"
+      />
+    }
+  }
+  <div #messagesEnd></div>
+</div>
+
+<app-composer [sending]="sending()" (send)="onSend($event)" />

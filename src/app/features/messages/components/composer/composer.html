@@ -1,0 +1,17 @@
+<form (submit)="$event.preventDefault(); onSubmit()">
+  <app-textarea
+    placeholder="Írj egy üzenetet…"
+    [rows]="3"
+    [(value)]="body"
+    [disabled]="disabled()"
+    [error]="error()"
+  />
+  <app-button
+    type="submit"
+    iconRight="arrow-right"
+    [disabled]="disabled() || !body().trim()"
+    [loading]="sending()"
+  >
+    Küldés
+  </app-button>
+</form>

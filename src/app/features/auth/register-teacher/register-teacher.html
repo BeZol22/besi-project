@@ -1,0 +1,196 @@
+<nav data-role="progress" aria-label="Regisztrációs lépések">
+  <ol>
+    @for (s of steps; track s; let i = $index) {
+      <li
+        [attr.data-state]="
+          i < currentStep() ? 'past' : i === currentStep() ? 'current' : 'future'
+        "
+      >
+        <span data-role="dot">
+          @if (i < currentStep()) {
+            <app-icon name="check" [size]="12" />
+          } @else {
+            {{ i + 1 }}
+          }
+        </span>
+        <small>{{ s }}</small>
+      </li>
+    }
+  </ol>
+  <div data-role="track">
+    <span [style.width.%]="progress()"></span>
+  </div>
+</nav>
+
+<form (submit)="$event.preventDefault()">
+  @switch (currentStep()) {
+    @case (0) {
+      <h1>Üdv! Hadd ismerjünk meg.</h1>
+      <p data-role="lead">Pár perc, és kész.</p>
+      <div data-role="row">
+        <app-text-input
+          label="Vezetéknév"
+          placeholder="Kovács"
+          autocomplete="family-name"
+          [value]="draft().lastName"
+          (valueChange)="update('lastName', $event)"
+        />
+        <app-text-input
+          label="Keresztnév"
+          placeholder="Anna"
+          autocomplete="given-name"
+          [value]="draft().firstName"
+          (valueChange)="update('firstName', $event)"
+        />
+      </div>
+      <app-text-input
+        label="E-mail"
+        type="email"
+        placeholder="te@pelda.hu"
+        autocomplete="email"
+        [value]="draft().email"
+        (valueChange)="update('email', $event)"
+      />
+      <app-text-input
+        label="Jelszó"
+        type="password"
+        placeholder="Min. 6 karakter"
+        autocomplete="new-password"
+        [value]="draft().password"
+        (valueChange)="update('password', $event)"
+      />
+    }
+    @case (1) {
+      <h1>Mit tanítasz?</h1>
+      <p data-role="lead">
+        Pipálj be minden tárgyat, amit vállalsz — később bármikor módosíthatod.
+      </p>
+      <div data-role="categories">
+        @for (entry of subjectsByCategory(); track entry[0].id) {
+          <details open>
+            <summary>{{ entry[0].name }}</summary>
+            <div>
+              @for (s of entry[1]; track s.id) {
+                <app-checkbox
+                  [label]="s.name"
+                  [checked]="isSubjectChecked(s.id)"
+                  (checkedChange)="toggleSubject(s.id, $event)"
+                />
+              }
+            </div>
+          </details>
+        }
+      </div>
+      <fieldset>
+        <legend>Korosztály</legend>
+        <div data-role="levels">
+          @for (l of levelOptions; track l.value) {
+            <app-checkbox
+              [label]="l.label"
+              [checked]="isLevelChecked(l.value)"
+              (checkedChange)="toggleLevel(l.value, $event)"
+            />
+          }
+        </div>
+      </fieldset>
+    }
+    @case (2) {
+      <h1>Hol tanítasz?</h1>
+      <p data-role="lead">Online, személyesen, vagy mindkettő.</p>
+      <app-checkbox
+        label="Online órákat is vállalok"
+        [checked]="draft().online"
+        (checkedChange)="update('online', $event)"
+      />
+      <div data-role="city">
+        <label>Személyes órák helyszíne</label>
+        <app-select
+          [options]="cityOptions()"
+          [value]="draft().cities[0]"
+          placeholder="Válassz várost"
+          (valueChange)="onCityChange($event)"
+        />
+        <small>Hagyd üresen, ha csak online tanítasz.</small>
+      </div>
+    }
+    @case (3) {
+      <h1>Áradás &amp; bemutatkozás</h1>
+      <p data-role="lead">Itt nyersz vagy bukol — légy önmagad.</p>
+      <div data-role="rate">
+        <label>Óradíj</label>
+        <app-range-slider
+          [min]="3000"
+          [max]="15000"
+          [step]="500"
+          [value]="draft().hourlyRate"
+          (valueChange)="update('hourlyRate', $event)"
+          unit="Ft"
+        />
+        <small>{{ formatPrice(draft().hourlyRate) }}</small>
+      </div>
+      <app-textarea
+        label="Bemutatkozás"
+        placeholder="Mesélj röviden — végzettség, tapasztalat, tanítási stílus. Min. 30 karakter."
+        [rows]="6"
+        [value]="draft().bio"
+        (valueChange)="update('bio', $event)"
+        [hint]="
+          (draft().bio.length || 0) + ' / 30 karakter (minimum)'
+        "
+      />
+      <app-text-input
+        label="Profilkép URL (opcionális)"
+        placeholder="https://…"
+        [value]="draft().photoUrl"
+        (valueChange)="update('photoUrl', $event)"
+        hint="Hagyd üresen, ha nincs még képed — később feltöltheted."
+      />
+    }
+    @case (4) {
+      <h1>Áttekintés</h1>
+      <p data-role="lead">Mielőtt rákattintasz, ellenőrizd.</p>
+      <dl data-role="summary">
+        <dt>Név</dt>
+        <dd>{{ draft().lastName }} {{ draft().firstName }}</dd>
+        <dt>E-mail</dt>
+        <dd>{{ draft().email }}</dd>
+        <dt>Tantárgyak</dt>
+        <dd>{{ summarySubjects() || '—' }}</dd>
+        <dt>Korosztály</dt>
+        <dd>{{ summaryLevels() || '—' }}</dd>
+        <dt>Helyszín</dt>
+        <dd>{{ summaryCities() }}</dd>
+        <dt>Óradíj</dt>
+        <dd>{{ formatPrice(draft().hourlyRate) }}</dd>
+        <dt>Bemutatkozás</dt>
+        <dd data-role="bio">{{ draft().bio }}</dd>
+      </dl>
+      <app-checkbox
+        [checked]="accepted()"
+        (checkedChange)="accepted.set($event)"
+        label="Elfogadom az ÁSZF-et és az adatvédelmi tájékoztatót"
+      />
+    }
+  }
+
+  @if (stepError(); as err) {
+    <p data-role="error">{{ err }}</p>
+  }
+
+  <div data-role="actions">
+    @if (currentStep() > 0) {
+      <app-button variant="ghost" (click)="back()">← Vissza</app-button>
+    }
+    @if (currentStep() < steps.length - 1) {
+      <app-button (click)="next()">Tovább →</app-button>
+    } @else {
+      <app-button [loading]="submitting()" (click)="onSubmit()">
+        Csatlakozok
+      </app-button>
+    }
+  </div>
+</form>
+
+<p data-role="hint">
+  Van már fiókod? <a routerLink="/bejelentkezes">Bejelentkezés</a>
+</p>

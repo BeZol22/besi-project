@@ -1,0 +1,72 @@
+<header>
+  <h3>Szűrők</h3>
+  @if (hasFilters()) {
+    <button type="button" (click)="clearAll.emit()">Törlés</button>
+  }
+</header>
+
+<section>
+  <app-checkbox
+    label="Csak online tanárok"
+    [checked]="filters().online === true"
+    (checkedChange)="onOnlineToggle($event)"
+  />
+</section>
+
+<section>
+  <h4>Helyszín</h4>
+  <app-select
+    [options]="cityOptions()"
+    [value]="cityValue()"
+    placeholder="Összes város"
+    (valueChange)="onCityChange($event)"
+  />
+</section>
+
+<section data-role="subjects">
+  <h4>Tantárgyak</h4>
+  @for (cat of categories(); track cat.id) {
+    <details open>
+      <summary>{{ cat.name }}</summary>
+      <div>
+        @for (s of subjectsInCategory(cat.id); track s.id) {
+          <app-checkbox
+            [label]="s.name"
+            [checked]="isSubjectSelected(s.id)"
+            (checkedChange)="toggleSubject(s.id, $event)"
+          />
+        }
+      </div>
+    </details>
+  }
+</section>
+
+<section>
+  <h4>Korosztály</h4>
+  @for (lvl of levels; track lvl.value) {
+    <app-checkbox
+      [label]="lvl.label"
+      [checked]="isLevelSelected(lvl.value)"
+      (checkedChange)="toggleLevel(lvl.value, $event)"
+    />
+  }
+</section>
+
+<section>
+  <h4>Maximum óradíj</h4>
+  <app-range-slider
+    [min]="priceMin"
+    [max]="priceMaxDefault"
+    [step]="priceStep"
+    [value]="priceValue()"
+    (valueChange)="onPriceChange($event)"
+    unit="Ft"
+  />
+  <small>
+    @if (filters().priceMax !== undefined) {
+      Max {{ filters().priceMax!.toLocaleString('hu-HU') }} Ft / óra
+    } @else {
+      Bármeddig
+    }
+  </small>
+</section>

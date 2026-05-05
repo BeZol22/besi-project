@@ -1,0 +1,84 @@
+<div data-role="layout">
+  <aside [attr.mobile-open]="mobileFiltersOpen() ? '' : null">
+    <header data-role="drawer-header">
+      <h2>Szűrők</h2>
+      <button
+        type="button"
+        (click)="mobileFiltersOpen.set(false)"
+        aria-label="Bezárás"
+      >
+        <app-icon name="x" [size]="20" />
+      </button>
+    </header>
+    <app-filter-sidebar
+      [filters]="filters()"
+      [subjects]="api.subjects"
+      [categories]="api.categories"
+      [cities]="api.cities"
+      (change)="onFilterChange($event)"
+      (clearAll)="onClearAll()"
+    />
+  </aside>
+
+  @if (mobileFiltersOpen()) {
+    <div
+      data-role="backdrop"
+      (click)="mobileFiltersOpen.set(false)"
+      aria-hidden="true"
+    ></div>
+  }
+
+  <section>
+    <button
+      type="button"
+      data-role="mobile-filter-toggle"
+      (click)="mobileFiltersOpen.set(true)"
+    >
+      <app-icon name="sliders" [size]="16" />
+      Szűrők
+      @if (activeFilterCount() > 0) {
+        <span>{{ activeFilterCount() }}</span>
+      }
+    </button>
+
+    <app-sort-bar
+      [total]="result()?.total ?? 0"
+      [sort]="filters().sort ?? 'relevance'"
+      [chips]="chips()"
+      (sortChange)="onSortChange($event)"
+      (chipRemove)="onChipRemove($event)"
+      (clearAll)="onClearAll()"
+    />
+
+    @if (loading() && !result()) {
+      <ul data-role="results">
+        @for (_ of skeletons; track $index) {
+          <li><app-skeleton variant="card" height="220px" /></li>
+        }
+      </ul>
+    } @else if (result(); as r) {
+      @if (r.teachers.length === 0) {
+        <app-result-empty
+          [hasFilters]="hasActiveFilters()"
+          (clear)="onClearAll()"
+        />
+      } @else {
+        <ul data-role="results" [attr.data-stale]="loading() ? '' : null">
+          @for (t of r.teachers; track t.id) {
+            <li><app-teacher-card [teacher]="t" /></li>
+          }
+        </ul>
+        @if (r.total > r.pageSize) {
+          <nav data-role="paging">
+            <app-pagination
+              [current]="r.page"
+              [total]="r.total"
+              [pageSize]="r.pageSize"
+              (currentChange)="onPageChange($event)"
+            />
+          </nav>
+        }
+      }
+    }
+  </section>
+</div>

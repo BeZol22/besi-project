@@ -1,0 +1,35 @@
+<h1>Üdv újra!</h1>
+<p data-role="lead">Lépj be, hogy folytasd ott, ahol abbahagytad.</p>
+
+<form (submit)="$event.preventDefault(); onSubmit()">
+  <app-text-input
+    label="E-mail"
+    type="email"
+    placeholder="te@pelda.hu"
+    autocomplete="email"
+    [(value)]="email"
+  />
+  <app-text-input
+    label="Jelszó"
+    type="password"
+    placeholder="••••••••"
+    autocomplete="current-password"
+    [(value)]="password"
+  />
+
+  @if (error(); as err) {
+    <p data-role="error">{{ err }}</p>
+  }
+
+  <app-button type="submit" [fullWidth]="true" [loading]="loading()">
+    Belépés
+  </app-button>
+</form>
+
+<button type="button" (click)="loginAsDemo()" data-role="demo">
+  → Demo bejelentkezés (1 kattintás)
+</button>
+
+<p data-role="hint">
+  Még nincs fiókod? <a routerLink="/regisztracio">Csatlakozz</a>
+</p>

@@ -1,0 +1,125 @@
+<section data-section="hero">
+  <div data-role="container">
+    <h1>Találd meg a tanárodat.</h1>
+    <p data-role="lead">
+      Korrepetálás, nyelvtanulás, érettségi és nyelvvizsga felkészítés —
+      egyetlen helyen, {{ stats().teacherCount }}+ ellenőrzött tanárral.
+    </p>
+
+    <form data-role="search" (submit)="$event.preventDefault(); onSearch()">
+      <app-text-input
+        placeholder="Mit szeretnél tanulni? pl. matek, angol, érettségi"
+        [(value)]="queryText"
+      />
+      <app-select
+        [options]="locationOptions()"
+        [(value)]="locationValue"
+        placeholder="Hol?"
+      />
+      <button type="submit">
+        <app-icon name="search" [size]="18" />
+        <span>Keresés</span>
+      </button>
+    </form>
+
+    <ul data-role="trust">
+      <li>
+        <app-icon name="check-circle" [size]="16" />
+        Ingyenes üzenetküldés
+      </li>
+      <li>
+        <app-icon name="globe" [size]="16" />
+        Online vagy személyesen
+      </li>
+      <li>
+        <app-icon name="user" [size]="16" />
+        {{ stats().teacherCount }}+ tanár, {{ stats().subjectCount }}+ tantárgy
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section data-section="subjects">
+  <div data-role="container">
+    <header>
+      <h2>Népszerű tantárgyak</h2>
+      <a routerLink="/kereses">Mind →</a>
+    </header>
+    <ul>
+      @for (s of popularSubjects(); track s.id) {
+        <li>
+          <a [routerLink]="['/kereses']" [queryParams]="{ subjects: s.id }">
+            <app-icon [name]="s.icon" [size]="20" />
+            <strong>{{ s.name }}</strong>
+            <small>Tanárok →</small>
+          </a>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section data-section="featured">
+  <div data-role="container">
+    <header>
+      <h2>Kiemelt tanárok</h2>
+      <a routerLink="/kereses">Mind a {{ stats().teacherCount }} tanár →</a>
+    </header>
+    @if (featured(); as list) {
+      <ul>
+        @for (t of list; track t.id) {
+          <li><app-teacher-card [teacher]="t" /></li>
+        }
+      </ul>
+    } @else {
+      <ul>
+        @for (i of [1, 2, 3, 4]; track i) {
+          <li><app-skeleton variant="card" height="180px" /></li>
+        }
+      </ul>
+    }
+  </div>
+</section>
+
+<section data-section="how">
+  <div data-role="container">
+    <header>
+      <h2>Hogyan működik?</h2>
+      <p>Három lépés a következő óráig.</p>
+    </header>
+    <ol>
+      @for (step of steps; track step.title; let i = $index) {
+        <li>
+          <span data-role="num">{{ i + 1 }}</span>
+          <app-icon [name]="step.icon" [size]="32" />
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.desc }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section data-section="teacher-cta">
+  <div data-role="container">
+    @if (platformState.isLaunchPhase()) {
+      <app-badge variant="accent">
+        Indulási időszak · {{ platformState.remainingSlots() }} hely még
+      </app-badge>
+    }
+    <h2>Tanár vagy?</h2>
+    <p>
+      Csatlakozz az első {{ platformState.launchLimit }} tanárhoz — minden
+      funkció ingyenes a {{ platformState.launchLimit }}. tanárig.
+      Jelenleg
+      <strong>
+        {{ platformState.teacherCount() }} / {{ platformState.launchLimit }}
+      </strong>
+      tanár van a rendszerben.
+    </p>
+    <a routerLink="/regisztracio/tanar" data-style="primary">
+      Csatlakozz tanárként
+      <app-icon name="arrow-right" [size]="18" />
+    </a>
+  </div>
+</section>

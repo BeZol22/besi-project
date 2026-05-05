@@ -1,0 +1,37 @@
+<h1>Kapcsolat</h1>
+<p>Kérdésed, visszajelzésed van? Írj — 1-2 napon belül válaszolunk.</p>
+
+<div data-role="info">
+  <h3>E-mail</h3>
+  <p>hello&#64;besi.hu</p>
+  <h3>Cím</h3>
+  <p>1051 Budapest (placeholder)</p>
+</div>
+
+<h2>Vagy küldj üzenetet itt</h2>
+<form (submit)="$event.preventDefault(); onSubmit()">
+  <app-text-input
+    label="Neved"
+    placeholder="Kovács Anna"
+    [value]="name()"
+    (valueChange)="name.set($event)"
+  />
+  <app-text-input
+    label="E-mail"
+    type="email"
+    placeholder="te@pelda.hu"
+    [value]="email()"
+    (valueChange)="email.set($event)"
+  />
+  <app-textarea
+    label="Üzenet"
+    placeholder="Miben segíthetünk?"
+    [rows]="6"
+    [value]="message()"
+    (valueChange)="message.set($event)"
+  />
+  @if (error(); as err) {
+    <p data-role="error">{{ err }}</p>
+  }
+  <app-button type="submit" [loading]="sending()">Küldés</app-button>
+</form>

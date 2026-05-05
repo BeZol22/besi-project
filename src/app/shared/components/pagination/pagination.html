@@ -1,0 +1,30 @@
+<button
+  type="button"
+  (click)="prev()"
+  [disabled]="current() === 1"
+  aria-label="Előző oldal"
+>
+  <app-icon name="chevron-left" [size]="16" />
+</button>
+@for (p of visiblePages(); track $index) {
+  @if (isGap(p)) {
+    <span data-role="gap">…</span>
+  } @else {
+    <button
+      type="button"
+      [attr.data-active]="p === current() ? '' : null"
+      [attr.aria-current]="p === current() ? 'page' : null"
+      (click)="go(p)"
+    >
+      {{ p }}
+    </button>
+  }
+}
+<button
+  type="button"
+  (click)="next()"
+  [disabled]="current() === totalPages()"
+  aria-label="Következő oldal"
+>
+  <app-icon name="chevron-right" [size]="16" />
+</button>

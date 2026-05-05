@@ -1,0 +1,23 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  align-items: center;
+  padding: var(--sp-8) var(--sp-4);
+}
+
+a[data-role='logo'] {
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-2xl);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.03em;
+  color: var(--c-accent-600);
+  margin-bottom: var(--sp-12);
+}
+
+main {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+}
