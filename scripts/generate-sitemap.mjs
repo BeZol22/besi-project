@@ -2,7 +2,13 @@
 // Runs after `ng build`. The list of indexable URLs is derived from the
 // folders Angular created — one folder per prerendered route.
 
-import { existsSync, readdirSync, statSync, writeFileSync } from 'fs';
+import {
+  copyFileSync,
+  existsSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from 'fs';
 import { join } from 'path';
 
 const SITE_URL = process.env['BESI_SITE_URL'] ?? 'https://besi.hu';
@@ -70,3 +76,9 @@ const xml =
 
 writeFileSync(join(DIST, 'sitemap.xml'), xml);
 console.log(`✓ Wrote sitemap.xml with ${filtered.length} URLs to ${DIST}`);
+
+// SPA fallback for hosts without a redirect rule (e.g. GitHub Pages):
+// when the host returns 404.html for an unmatched URL, the same Angular
+// app boots there and routes client-side to the requested path.
+copyFileSync(join(DIST, 'index.html'), join(DIST, '404.html'));
+console.log('✓ Wrote 404.html (SPA fallback for client-only routes)');
